@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Futuristic Dark Portfolio Theme */
+    --background: 222 47% 5%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 40% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 6%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Neon Cyan Accent - Frontend */
+    --primary: 189 97% 55%;
+    --primary-foreground: 222 47% 5%;
+    --primary-glow: 189 97% 65%;
+
+    /* Purple/Magenta Accent - Backend */
+    --secondary: 280 85% 60%;
+    --secondary-foreground: 210 40% 98%;
+    --secondary-glow: 280 85% 70%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 189 97% 55%;
+    --accent-foreground: 222 47% 5%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 15%;
+    --input: 217 33% 15%;
+    --ring: 189 97% 55%;
+
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(
+      135deg,
+      hsl(189 97% 55%) 0%,
+      hsl(280 85% 60%) 100%
+    );
+    --gradient-frontend: linear-gradient(
+      135deg,
+      hsl(189 97% 55%) 0%,
+      hsl(200 95% 50%) 100%
+    );
+    --gradient-backend: linear-gradient(
+      135deg,
+      hsl(280 85% 60%) 0%,
+      hsl(300 80% 55%) 100%
+    );
+
+    /* Shadows & Glows */
+    --shadow-neon-cyan: 0 0 30px hsl(189 97% 55% / 0.4),
+      0 0 60px hsl(189 97% 55% / 0.2);
+    --shadow-neon-purple: 0 0 30px hsl(280 85% 60% / 0.4),
+      0 0 60px hsl(280 85% 60% / 0.2);
+    --shadow-card: 0 10px 40px hsl(222 47% 5% / 0.5);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Poppins", sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Cairo", system-ui, -apple-system, sans-serif;
+    font-weight: 700;
+  }
+}
+
+@layer utilities {
+  .text-gradient-primary {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-frontend {
+    background: var(--gradient-frontend);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-backend {
+    background: var(--gradient-backend);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glow-cyan {
+    box-shadow: var(--shadow-neon-cyan);
+  }
+
+  .glow-purple {
+    box-shadow: var(--shadow-neon-purple);
+  }
+
+  .card-glow {
+    box-shadow: var(--shadow-card);
+  }
+}
